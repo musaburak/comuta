@@ -126,6 +126,8 @@ uv pip install textual-dev
 ## Pull requests
 
 `main` only changes through pull requests, and it must always pass CI.
+(Maintainers may push release commits and small non-feature changes directly;
+see [docs/releasing.md](docs/releasing.md#repository-rules).)
 
 1. For a new feature, open an issue first, so the idea can be discussed before
    you write the code. Small fixes can go straight to a pull request.

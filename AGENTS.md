@@ -54,7 +54,9 @@ starting it.
   by the maintainer with `scripts/release.sh`, see `docs/releasing.md`. Do not
   bump the version, tag or publish unless asked.
 - Work on a branch (suggested: `<type>/<issue>-<topic>`, such as
-  `fix/13-timer-hours`) and open a pull request; never push to `main`.
+  `fix/13-timer-hours`) and open a pull request; never push to `main`. Only
+  the maintainer may push small non-feature changes and release commits to
+  `main` directly (see `docs/releasing.md`), and only when they ask for it.
 - Pull request titles follow Conventional Commits, and CI checks them:
   `<type>(<scope>): <description>`, at most 72 characters, description
   imperative and lowercase, no full stop. Types: feat, fix, perf, refactor,
