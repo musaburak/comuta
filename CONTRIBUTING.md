@@ -128,8 +128,8 @@ uv pip install textual-dev
 
 1. For a new feature, open an issue first, so the idea can be discussed before
    you write the code. Small fixes can go straight to a pull request.
-2. Fork the repository and create a branch, for example `feature/stagger` or
-   `fix/timer-hours`.
+2. Fork the repository and create a branch. Any name works; `<type>/<issue>-<topic>`
+   is suggested, for example `feat/7-stagger` or `fix/13-timer-hours`.
 3. Keep changes focused: one feature or fix per pull request.
 4. Make sure `python -m pytest` and `ruff check .` pass.
 5. Describe what changed and how you tested it, for example the terminal and
@@ -140,15 +140,42 @@ pull request for the first time, a maintainer starts the run. A pull request
 can be merged when:
 
 - the required checks pass: lint, the Linux tests, the lowest-versions tests,
-  the build and the install scripts (macOS is reported but not required);
+  the build, the install scripts and the pull request title (macOS is reported
+  but not required);
 - every review conversation is resolved;
 - the branch is up to date with `main`. If it is not, use **Update branch** on
   the pull request page, or rebase locally and push again.
 
 Pull requests are merged with **squash merge**: `main` gets one commit per pull
-request, titled with the pull request's title, and the branch is deleted. So
-keep the title short and descriptive, and do not worry about the commits on your
-branch: merge commits from **Update branch** do not reach `main`.
+request, titled with the pull request's title, and the branch is deleted. The
+commits on your branch do not reach `main`, so their messages are up to you,
+and merge commits from **Update branch** are fine.
+
+### Pull request titles
+
+The title becomes the commit on `main`, so it follows
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and a
+check fails the pull request until it does:
+
+```
+<type>(<scope>): <description>
+```
+
+- **type:** `feat` (a new feature), `fix` (a bug fix), `perf`, `refactor`,
+  `docs`, `test`, `ci`, `build`, `chore` or `revert`.
+- **scope** (optional): the part of comuta it changes: `config`, `ui`, `jobs`,
+  `status`, `cli`, `setup`, `check`, `prompt` or `release`.
+- **description:** imperative, starts with a lowercase letter, no full stop.
+  The whole title is at most 72 characters.
+- A change that breaks existing workspace files or options adds `!` before the
+  colon (`feat(config)!: ...`) and explains the change in the description.
+
+Examples: `fix(ui): show hours and days on the job timer`,
+`feat(jobs): start parallel commands a few seconds apart`,
+`docs: describe the release flow`.
+
+Link the issue in the description with `Fixes #13`, so it closes on merge.
+Commits on your branch may use the same format; it is suggested, not required.
 
 Releases are made by the maintainer, see [docs/releasing.md](docs/releasing.md).
 

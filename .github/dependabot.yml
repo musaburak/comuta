@@ -11,4 +11,4 @@ updates:
       actions:
         patterns: ["*"]
     commit-message:
-      prefix: CI
+      prefix: ci
