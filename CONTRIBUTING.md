@@ -121,6 +121,7 @@ uv pip install textual-dev
 - **Changelog:** add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for every user-visible change.
 - **Documentation:** when you add or change a workspace option, update [docs/configuration.md](docs/configuration.md).
 - **Examples:** new example workspaces must use commands that exist on most distributions, or say clearly what they need. Run `comuta check` on them.
+- **Public content:** no passwords, tokens, internal hostnames, or company or project names in code, docs, examples or commit messages. Use made-up names such as `example.com`.
 
 ## Pull requests
 
@@ -133,7 +134,8 @@ uv pip install textual-dev
 3. Keep changes focused: one feature or fix per pull request.
 4. Make sure `python -m pytest` and `ruff check .` pass.
 5. Describe what changed and how you tested it, for example the terminal and
-   distribution you used. The pull request template has a short checklist.
+   distribution you used. Check the [guidelines](#guidelines) above: CI cannot
+   check the changelog, the documentation or the examples for you.
 
 GitHub runs CI on your branch merged with the current `main`. If you open a
 pull request for the first time, a maintainer starts the run. A pull request
