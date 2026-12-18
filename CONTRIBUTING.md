@@ -83,12 +83,13 @@ Without uv, use `python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"` ins
 ```
 
 The tests drive the real app with Textual's test pilot and run real commands, so
-they take about a minute. They use temporary folders and never touch your own
+they take about two minutes. They use temporary folders and never touch your own
 `~/.config/comuta`. `tests/test_pty.py` starts comuta in a pseudo terminal
-and needs the `script` command. GitHub Actions runs the same tests on every push
-and pull request, on Ubuntu with Python 3.10 to 3.14, with the oldest Textual
-and PyYAML that comuta supports, and on macOS. It also builds the package and
-checks the install scripts, and repeats the whole run every week.
+and needs the `script` command. GitHub Actions runs the same tests on every pull
+request and every push to `main`: on Ubuntu with Python 3.10 to 3.14, with the
+oldest Textual and PyYAML that comuta supports, and on macOS. It also builds
+the package and checks the install scripts, and repeats the whole run every
+week.
 
 ## Linting
 
@@ -131,8 +132,9 @@ see [docs/releasing.md](docs/releasing.md#repository-rules).)
 
 1. For a new feature, open an issue first, so the idea can be discussed before
    you write the code. Small fixes can go straight to a pull request.
-2. Fork the repository and create a branch. Any name works; `<type>/<issue>-<topic>`
-   is suggested, for example `feat/7-stagger` or `fix/13-timer-hours`.
+2. Fork the repository and create a branch. Any name works;
+   `<type>/<issue>-<topic>` is suggested, for example `feat/7-stagger` or
+   `fix/13-timer-hours`.
 3. Keep changes focused: one feature or fix per pull request.
 4. Make sure `python -m pytest` and `ruff check .` pass.
 5. Open the pull request. If it is not ready for review yet, open it as a
@@ -184,7 +186,7 @@ Examples: `fix(ui): show hours and days on the job timer`,
 `feat(jobs): start parallel commands a few seconds apart`,
 `docs: describe the release flow`.
 
-Link the issue in the description with `Fixes #13`, so it closes on merge.
+Link the issue in the description with `Fixes #123`, so it closes on merge.
 Commits on your branch may use the same format; it is suggested, not required.
 
 Releases are made by the maintainer, see [docs/releasing.md](docs/releasing.md).
