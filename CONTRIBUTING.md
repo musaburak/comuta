@@ -99,8 +99,8 @@ checks the install scripts, and repeats the whole run every week.
 The rules are in `pyproject.toml`: pycodestyle, pyflakes, import order, likely
 bugs (bugbear) and modern syntax for Python 3.10, with lines up to 120
 characters. `ruff check --fix .` fixes import order and most other findings.
-CI runs the same check with a pinned ruff version, so a pull request fails if
-it reports anything.
+`.[dev]` installs the exact ruff version that CI uses, so both report the same
+findings, and a pull request fails if ruff reports anything.
 
 For live CSS reloading and a debug console, run the app through Textual's dev tools:
 
@@ -133,9 +133,15 @@ uv pip install textual-dev
    is suggested, for example `feat/7-stagger` or `fix/13-timer-hours`.
 3. Keep changes focused: one feature or fix per pull request.
 4. Make sure `python -m pytest` and `ruff check .` pass.
-5. Describe what changed and how you tested it, for example the terminal and
-   distribution you used. Check the [guidelines](#guidelines) above: CI cannot
-   check the changelog, the documentation or the examples for you.
+5. Open the pull request. If it is not ready for review yet, open it as a
+   **draft**: CI still runs, and nobody reviews it until you mark it ready.
+   Leave **Allow edits by maintainers** on, so a maintainer can fix a small
+   thing or update your branch instead of asking you to.
+6. Describe what changed and how you tested it, for example the terminal and
+   distribution you used. For a change you can see, add a screenshot or a
+   short recording, before and after. Check the [guidelines](#guidelines)
+   above: CI cannot check the changelog, the documentation or the examples for
+   you.
 
 GitHub runs CI on your branch merged with the current `main`. If you open a
 pull request for the first time, a maintainer starts the run. A pull request
