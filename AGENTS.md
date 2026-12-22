@@ -35,8 +35,9 @@ starting it.
 
 - A workspace key added, removed or changed in `config.py` also changes
   `src/comuta/prompt.md` (the guide `comuta prompt` prints for agents),
-  `docs/configuration.md`, and a line under `[Unreleased]` in `CHANGELOG.md`.
-  `tests/test_config.py` checks that `prompt.md` lists every key and mode.
+  `docs/configuration.md`, `schema/workspace.json` (editors use it), and a line
+  under `[Unreleased]` in `CHANGELOG.md`. Tests check that `prompt.md` and the
+  schema have every key and mode.
 - A new command line option or subcommand also changes `README.md` and the
   epilog in `cli/__init__.py`.
 - Starter workspaces (`src/comuta/starters/`) and `examples/` must pass

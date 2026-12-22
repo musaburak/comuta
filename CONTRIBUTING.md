@@ -120,7 +120,7 @@ uv pip install textual-dev
 - **Keep dependencies minimal:** `textual` and `pyyaml` only, unless there is a strong reason.
 - **Tests:** add or update a test in `tests/` for every fix and feature.
 - **Changelog:** add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for every user-visible change.
-- **Documentation:** when you add or change a workspace option, update [docs/configuration.md](docs/configuration.md).
+- **Documentation:** when you add or change a workspace option, update [docs/configuration.md](docs/configuration.md) and the editor schema, [schema/workspace.json](schema/workspace.json).
 - **Examples:** new example workspaces must use commands that exist on most distributions, or say clearly what they need. Run `comuta check` on them.
 - **Public content:** no passwords, tokens, internal hostnames, or company or project names in code, docs, examples or commit messages. Use made-up names such as `example.com`.
 

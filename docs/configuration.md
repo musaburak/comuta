@@ -36,6 +36,25 @@ window terminal and the path of your personal workspace. It tells the agent to
 ask you short questions and to finish with `comuta check`. Ask your agent to run
 it, or save it and give it the file: `comuta prompt > comuta-guide.md`.
 
+## Completion in your editor
+
+Editors with YAML language support, such as VS Code with the YAML extension by
+Red Hat or Neovim with `yaml-language-server`, can complete keys, explain them
+and mark mistakes while you type. Add this line at the top of the workspace
+file:
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/musaburak/comuta/main/schema/workspace.json
+```
+
+comuta ignores the line; your editor downloads the schema. It describes the
+latest development version, so it can offer a key that your version does not
+have yet. To match one version, put its tag in place of `main`, for example
+`v0.4.0`.
+
+The editor cannot see everything, for example whether a `cwd` folder exists.
+`comuta check` has the final word.
+
 ## Checking a file
 
 `comuta check` lists every problem in a file at once, with its line number:
