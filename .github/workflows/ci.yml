@@ -91,7 +91,8 @@ jobs:
       - name: Check that the wheel holds the package data
         run: |
           python -m zipfile -l dist/*.whl > contents.txt
-          for f in comuta/prompt.md comuta/icon.svg comuta/starters/linux.yaml comuta/starters/macos.yaml; do
+          for f in comuta/prompt.md comuta/icon.svg comuta/starters/linux.yaml comuta/starters/macos.yaml \
+                   comuta/completions/comuta.bash comuta/completions/comuta.zsh; do
             grep -q "^$f " contents.txt || { echo "::error::$f is missing from the wheel"; exit 1; }
           done
 
@@ -123,7 +124,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: ShellCheck
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh src/comuta/completions/comuta.bash
       - name: Install, upgrade, uninstall and purge in a throwaway home
         run: |
           # The runner sets XDG_* to its own home; use only the throwaway home.
