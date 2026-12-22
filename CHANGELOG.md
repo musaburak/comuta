@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0b3] - 2026-12-22
+
 ### Added
 - `comuta setup --autostart` starts comuta in a terminal when you log in (Linux only). `comuta purge` removes the entry.
 - A JSON Schema for workspace files: editors with YAML language support complete keys and mark mistakes while you type. The configuration reference shows the line to add to your file.
@@ -94,7 +96,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Linux support. Experimental macOS support (BSD `script`, Terminal.app).
 - Released under the MIT License.
 
-[Unreleased]: https://github.com/musaburak/comuta/compare/v0.4.0b2...HEAD
+[Unreleased]: https://github.com/musaburak/comuta/compare/v0.4.0b3...HEAD
+[0.4.0b3]: https://github.com/musaburak/comuta/compare/v0.4.0b2...v0.4.0b3
 [0.4.0b2]: https://github.com/musaburak/comuta/compare/v0.4.0b1...v0.4.0b2
 [0.4.0b1]: https://github.com/musaburak/comuta/compare/v0.3.1...v0.4.0b1
 [0.3.1]: https://github.com/musaburak/comuta/compare/v0.3.0...v0.3.1
