@@ -73,5 +73,5 @@ starting it.
 
 The repository, its issues and pull requests are public. Examples in code,
 docs, tests, commit messages and issues use generic names (`example.com`, "a
-VPN script", "several checkouts of one repository"), never details of a real
-company, project, host or person.
+deploy script", "several checkouts of one repository"), never details of a
+real company, project, host or person.

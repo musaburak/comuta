@@ -81,7 +81,7 @@ Modes:
   full-screen programs like `htop` or an editor. Runs in an interactive shell,
   so the user's aliases work.
 - `background`: runs inside comuta and streams its output there; no input. For
-  builds, checks, servers, `ping`. A long-running service (a VPN, a dev server)
+  builds, checks, servers, `ping`. A long-running service (a dev server, a local database)
   is one `background` button with a `status`: when its job was started while the
   check failed, the dot shows "starting" until the check passes. Do not write separate start and
   stop buttons, locks or "is it already running" checks: the user stops a job

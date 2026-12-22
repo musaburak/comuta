@@ -145,15 +145,15 @@ status: ss -tlnpH 'sport = :9050' | grep -q "pid=$COMUTA_JOB_PID,"
 This works when the command ends with `exec`, so that the server keeps the
 job's process ID: `cd backend && exec java -jar app.jar`.
 
-A service that should run while you work, such as a VPN or a dev server, is
-one `background` button with a `status`:
+A service that should run while you work, such as a dev server or a local
+database, is one `background` button with a `status`:
 
 ```yaml
-- name: VPN
-  cmd: ./connect.sh
-  cwd: ~/vpn
+- name: Dev server
+  cmd: npm run dev
+  cwd: ~/project/frontend
   mode: background
-  status: curl -s -o /dev/null --max-time 3 https://intranet.example.com/
+  status: curl -s -o /dev/null --max-time 3 http://localhost:3000/
 ```
 
 Press it to start, watch the dot go from starting to up, press `k` in the
@@ -163,8 +163,8 @@ Jobs panel to stop it.
 
 `single` is on unless a button sets `single: false`. While the button's job
 still runs, pressing it again shows that job's output instead of starting a
-second build or a second VPN. With `single: false` every press starts a new
-job.
+second build or a second dev server. With `single: false` every press starts a
+new job.
 
 comuta knows only the jobs it started in this window: a build started in
 another terminal does not count.
