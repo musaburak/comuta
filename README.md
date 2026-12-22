@@ -97,6 +97,20 @@ Use one method at a time. They all put the `comuta` command into
 `~/.local/bin`, so a second one would replace or clash with the first.
 Uninstall the old one before you switch.
 
+### Tab completion
+
+comuta can complete its commands, options and workspace files when you press
+`Tab`. Add one line to the end of your shell's startup file and open a new
+terminal:
+
+| Shell | File | Line |
+|---|---|---|
+| bash | `~/.bashrc` (macOS: `~/.bash_profile`) | `eval "$(comuta completion bash)"` |
+| zsh | `~/.zshrc` | `eval "$(comuta completion zsh)"` |
+
+comuta does not edit these files itself. Remove the line when you uninstall
+comuta.
+
 ### With the install script
 
 ```bash

@@ -9,6 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - `comuta setup --autostart` starts comuta in a terminal when you log in (Linux only). `comuta purge` removes the entry.
 - A JSON Schema for workspace files: editors with YAML language support complete keys and mark mistakes while you type. The configuration reference shows the line to add to your file.
+- Tab completion for bash and zsh: commands, options and workspace files. `comuta completion bash` or `comuta completion zsh` prints the script; the README shows the line to add to your shell's startup file.
 
 ### Changed
 - Command-line operations such as `comuta check`, `comuta prompt` and `comuta --version` start without loading the terminal UI.

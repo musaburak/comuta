@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Musa Burak Erdihan
-"""Command line: `comuta [FILE]` starts the app; `comuta check|setup|purge|prompt` run a command."""
+"""Command line: `comuta [FILE]` starts the app; `comuta check|setup|purge|prompt|completion` run a command."""
 from __future__ import annotations
 
 import argparse
@@ -10,16 +10,17 @@ from pathlib import Path
 from .. import __version__
 from ..paths import tilde
 from ..registry import Registry, migrate_legacy_config, migrate_registry
-from . import check, prompt, purge, setup
+from . import check, completion, prompt, purge, setup
 
 COMMANDS = {
     "check": "validate workspace files and show what comuta detected",
     "setup": "create the starter workspace and an app menu entry (run it once after installing)",
     "purge": "delete the menu and autostart entries, settings, recent workspaces and cache (run before uninstalling)",
     "prompt": "print a guide for AI agents that write workspace files, with this system's details",
+    "completion": "print the Tab completion script for bash or zsh",
 }
 
-EPILOG = "commands:\n" + "\n".join(f"  {name:<8}{help}" for name, help in COMMANDS.items()) + """
+EPILOG = "commands:\n" + "\n".join(f"  {name:<12}{help}" for name, help in COMMANDS.items()) + """
 
 Run `comuta COMMAND --help` for a command's options; `comuta setup --autostart`
 also starts comuta when you log in (Linux only).
@@ -69,25 +70,36 @@ def _registry() -> Registry:
     return registry
 
 
-def _command(name: str, argv: list[str]) -> None:
+def _command_parser(name: str) -> argparse.ArgumentParser:
+    """The options of one command. completions/ lists them too; a test compares them."""
     description = COMMANDS[name][0].upper() + COMMANDS[name][1:] + "."
     parser = argparse.ArgumentParser(prog=f"comuta {name}", description=description)
     if name == "check":
         parser.add_argument("files", nargs="*", type=Path, metavar="FILE",
                             help="workspace files to check (default: the starter workspace). "
                                  "Exits with status 1 if any has an error.")
-        args = parser.parse_args(argv)
-        check.run([p.expanduser() for p in args.files], _registry())  # shown as typed
     elif name == "setup":
         parser.add_argument("--autostart", action="store_true",
                             help="also start comuta in a terminal when you log in (Linux only)")
-        args = parser.parse_args(argv)
-        setup.run(_registry(), autostart=args.autostart)
     elif name == "prompt":
         parser.epilog = "Example: comuta prompt > comuta-guide.md, or ask your agent to run it."
-        parser.parse_args(argv)
-        prompt.run()
     elif name == "purge":
         parser.add_argument("-y", "--yes", action="store_true", help="do not ask for confirmation")
-        args = parser.parse_args(argv)
+    elif name == "completion":
+        parser.add_argument("shell", choices=completion.SHELLS, help="the shell to print the script for")
+        parser.epilog = 'Example, in ~/.bashrc: eval "$(comuta completion bash)"'
+    return parser
+
+
+def _command(name: str, argv: list[str]) -> None:
+    args = _command_parser(name).parse_args(argv)
+    if name == "check":
+        check.run([p.expanduser() for p in args.files], _registry())  # shown as typed
+    elif name == "setup":
+        setup.run(_registry(), autostart=args.autostart)
+    elif name == "prompt":
+        prompt.run()
+    elif name == "purge":
         purge.run(args.yes)  # no migrations first: they would only create files to delete
+    elif name == "completion":
+        completion.run(args.shell)

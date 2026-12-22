@@ -38,8 +38,8 @@ starting it.
   `docs/configuration.md`, `schema/workspace.json` (editors use it), and a line
   under `[Unreleased]` in `CHANGELOG.md`. Tests check that `prompt.md` and the
   schema have every key and mode.
-- A new command line option or subcommand also changes `README.md` and the
-  epilog in `cli/__init__.py`.
+- A new command line option or subcommand also changes `README.md`, the
+  epilog in `cli/__init__.py` and the scripts in `src/comuta/completions/`.
 - Starter workspaces (`src/comuta/starters/`) and `examples/` must pass
   `comuta check`.
 

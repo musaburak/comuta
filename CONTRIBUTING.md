@@ -48,8 +48,10 @@ src/comuta/
   cli/check.py       comuta check
   cli/setup.py       comuta setup
   cli/purge.py       comuta purge
+  cli/completion.py  comuta completion, which prints a script of completions/
   cli/prompt.py      comuta prompt, which fills in prompt.md
   prompt.md          the guide for AI agents; keep it in step with config.py
+  completions/       Tab completion for bash and zsh; keep it in step with cli/__init__.py
   starters/          the starter workspaces for Linux and macOS
 ```
 
