@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/musaburak/comuta/main/schema/workspace.json",
+  "title": "comuta workspace",
+  "description": "A workspace file for comuta: shell commands as buttons, in groups. Reference: https://github.com/musaburak/comuta/blob/main/docs/configuration.md",
+  "type": "object",
+  "required": ["groups"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "Shown in the title bar and the workspace picker. Default: the folder name for comuta.yaml and commands.yaml, otherwise the file name.",
+      "type": ["string", "number"]
+    },
+    "settings": {
+      "description": "Settings of this workspace.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shell": {
+          "description": "Shell that runs the commands. Default: $SHELL, else /bin/bash.",
+          "type": "string"
+        },
+        "terminal": {
+          "description": "Command that opens a new terminal window and runs the arguments that follow it, for example \"gnome-terminal --\", \"konsole -e\" or \"kitty\". Default: detected automatically.",
+          "type": "string"
+        },
+        "status_interval": {
+          "description": "Seconds between status checks. Default: 10.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "groups": {
+      "description": "Groups of buttons, shown in this order.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/group" }
+    }
+  },
+  "definitions": {
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Group title in the command panel.",
+          "type": ["string", "number"]
+        },
+        "cwd": {
+          "description": "Folder of the group's buttons. Relative paths are relative to the workspace file's folder; ~ is expanded.",
+          "type": ["string", "number"]
+        },
+        "buttons": {
+          "description": "The buttons of the group, in order.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/button" }
+        }
+      }
+    },
+    "button": {
+      "description": "A button needs a name and exactly one of cmd, steps and parallel.",
+      "type": "object",
+      "required": ["name"],
+      "oneOf": [
+        { "required": ["cmd"] },
+        { "required": ["steps"] },
+        { "required": ["parallel"] }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Button label.",
+          "type": ["string", "number"]
+        },
+        "cmd": {
+          "description": "One shell command. Multi-line scripts work with YAML's | block.",
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "description": "Commands run one after another. The run stops at the first failure.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "parallel": {
+          "description": "Commands started at the same time. In background and detach mode each one becomes its own job.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "mode": {
+          "description": "How to run it. terminal (default): the command gets the whole terminal. background: no input, output streams into the Output pane. detach: keeps running after comuta exits, for GUI apps. window: opens in a new terminal window.",
+          "enum": ["terminal", "background", "detach", "window"]
+        },
+        "status": {
+          "description": "A command whose exit code decides the status dot: 0 shows a green up, anything else a red down.",
+          "type": "string"
+        },
+        "confirm": {
+          "description": "Ask before running. Use it for anything destructive. Default: false.",
+          "type": "boolean"
+        },
+        "single": {
+          "description": "One copy at a time: pressing the button while its job runs shows that job instead of starting another. Default: true.",
+          "type": "boolean"
+        },
+        "cwd": {
+          "description": "Working directory. Relative paths are relative to the group's cwd, else to the workspace file's folder; ~ is expanded.",
+          "type": ["string", "number"]
+        }
+      }
+    }
+  }
+}
