@@ -6,6 +6,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `comuta setup --autostart` starts comuta in a terminal when you log in (Linux only). `comuta purge` removes the entry.
+
 ### Changed
 - Command-line operations such as `comuta check`, `comuta prompt` and `comuta --version` start without loading the terminal UI.
 

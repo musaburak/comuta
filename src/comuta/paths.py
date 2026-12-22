@@ -32,6 +32,7 @@ RECENT_FILE = STATE_HOME / "comuta" / "recent.yaml"  # recently opened workspace
 
 
 DESKTOP_FILE = DATA_HOME / "applications" / "comuta.desktop"
+AUTOSTART_FILE = CONFIG_HOME / "autostart" / "comuta.desktop"
 ICON_FILE = DATA_HOME / "icons" / "hicolor" / "scalable" / "apps" / "comuta.svg"
 
 

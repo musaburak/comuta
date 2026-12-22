@@ -84,9 +84,20 @@ set -g mouse on
 
 ## Starting comuta at login
 
-comuta needs a terminal. Started without one, it exits with "comuta: needs a
-terminal". In an autostart entry (`~/.config/autostart/comuta.desktop`) either
-set `Terminal=true`, or start a terminal that runs comuta:
+On Linux, run this once:
+
+```bash
+comuta setup --autostart
+```
+
+It writes `~/.config/autostart/comuta.desktop`, which opens comuta in a terminal
+when you log in. To open a workspace directly instead of the picker, add its
+full path to the end of the `Exec` line. Delete the file to stop starting comuta
+at login.
+
+An entry you write yourself needs a terminal too. Started without one, comuta
+exits with "comuta: needs a terminal". Either set `Terminal=true`, or start a
+terminal that runs comuta:
 
 ```ini
 [Desktop Entry]
@@ -96,8 +107,7 @@ Exec=gnome-terminal -- comuta
 Terminal=false
 ```
 
-Put your terminal in place of `gnome-terminal --`, and a workspace file after
-`comuta` to open it directly.
+Put your terminal in place of `gnome-terminal --`.
 
 ## The app menu shows a terminal icon for comuta
 

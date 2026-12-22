@@ -11,8 +11,8 @@ import pytest
 
 import comuta
 from comuta import config as comuta_config
+from comuta import paths, terminals
 from comuta import registry as comuta_registry
-from comuta import terminals
 from comuta.cli import prompt as cli_prompt
 from comuta.cli import setup as cli_setup
 
@@ -341,6 +341,38 @@ def test_setup_creates_starter_and_menu_entry_once(tmp_path):
     starter.write_text("groups: [{name: Mine, buttons: [{name: A, cmd: 'true'}]}]")
     again = _cli_in(tmp_path, "setup")
     assert "kept" in again.stdout and "Mine" in starter.read_text()  # never overwrites
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="the autostart entry is Linux only")
+def test_setup_autostart_is_opt_in_works_after_setup_and_purge_removes_it(tmp_path):
+    entry = tmp_path / "config/autostart/comuta.desktop"
+    assert _cli_in(tmp_path, "setup").returncode == 0
+    assert not entry.exists()
+
+    out = _cli_in(tmp_path, "setup", "--autostart")  # the menu entry already exists
+    assert out.returncode == 0, out.stderr
+    assert "autostart entry:   created" in out.stdout
+    assert entry.read_text() == (tmp_path / "data/applications/comuta.desktop").read_text()
+    assert "Terminal=true\n" in entry.read_text()  # comuta exits without a terminal
+
+    entry.write_text("[Desktop Entry]\nName=mine\n")
+    assert "autostart entry:   kept" in _cli_in(tmp_path, "setup", "--autostart").stdout
+    assert entry.read_text() == "[Desktop Entry]\nName=mine\n"  # never overwrites
+
+    other = entry.with_name("other.desktop")
+    other.write_text("")
+    out = _cli_in(tmp_path, "purge", "--yes")
+    assert out.returncode == 0 and str(entry) in out.stdout
+    assert not entry.exists() and other.exists()
+
+
+def test_setup_autostart_is_skipped_on_macos(tmp_path, registry, monkeypatch, capsys):
+    monkeypatch.setattr(terminals, "IS_MAC", True)
+    monkeypatch.setattr(paths, "DEFAULT_CONFIG", tmp_path / "commands.yaml")
+    monkeypatch.setattr(paths, "AUTOSTART_FILE", tmp_path / "autostart/comuta.desktop")
+    cli_setup.run(registry, autostart=True)
+    assert "autostart entry:   skipped (Linux only)" in capsys.readouterr().out
+    assert not (tmp_path / "autostart").exists()
 
 
 def test_menu_entry_starts_the_command_comuta_was_started_as(tmp_path, monkeypatch):

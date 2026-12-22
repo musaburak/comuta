@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Musa Burak Erdihan
-"""`comuta setup`: the starter workspace, and the app menu entry with its icon."""
+"""`comuta setup`: the starter workspace, the app menu entry with its icon, and the autostart entry."""
 from __future__ import annotations
 
 import os
@@ -46,9 +46,35 @@ def own_command() -> list[str]:
     return [sys.executable, "-m", "comuta"]
 
 
-def run(registry: Registry, desktop: Path = paths.DESKTOP_FILE, starter: Path = paths.DEFAULT_CONFIG,
-        icon: Path = paths.ICON_FILE) -> None:
-    """comuta setup: the starter workspace and the app menu entry, for every install method."""
+def desktop_entry() -> str:
+    """The .desktop file that starts this comuta in a terminal, for the app menu and for autostart."""
+    return (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        "Name=comuta\n"
+        "Comment=Keyboard-driven command launcher for the terminal\n"
+        f"Exec={' '.join(desktop_quote(a) for a in own_command())}\n"
+        "Icon=comuta\n"
+        "Terminal=true\n"
+        "Categories=Utility;System;\n"
+    )
+
+
+def run(registry: Registry, autostart: bool = False) -> None:
+    """comuta setup: the starter workspace and the desktop entries, for every install method."""
+    _starter(registry, paths.DEFAULT_CONFIG)
+    if terminals.IS_MAC:
+        print("app menu entry:    skipped (Linux only)")
+        if autostart:
+            print("autostart entry:   skipped (Linux only)")
+        return
+    _icon(paths.ICON_FILE)
+    _menu_entry(paths.DESKTOP_FILE)
+    if autostart:
+        _autostart_entry(paths.AUTOSTART_FILE)
+
+
+def _starter(registry: Registry, starter: Path) -> None:
     if starter.exists():
         print(f"starter workspace: kept {tilde(starter)}")
     else:
@@ -57,10 +83,9 @@ def run(registry: Registry, desktop: Path = paths.DESKTOP_FILE, starter: Path = 
         registry.set_trusted(starter.resolve(), True)  # comuta wrote it, like the New tab does
         registry.touch(starter.resolve())
         print(f"starter workspace: created {tilde(starter)}")
-    if terminals.IS_MAC:
-        print("app menu entry:    skipped (Linux only)")
-        return
 
+
+def _icon(icon: Path) -> None:
     # The icon is comuta's own file: keep it up to date, unlike the user's files.
     if not icon.exists():
         icon.parent.mkdir(parents=True, exist_ok=True)
@@ -72,6 +97,8 @@ def run(registry: Registry, desktop: Path = paths.DESKTOP_FILE, starter: Path = 
     else:
         print(f"icon:              kept {tilde(icon)}")
 
+
+def _menu_entry(desktop: Path) -> None:
     if desktop.exists():
         text = desktop.read_text()
         if OLD_ICON_LINE in text and "Name=comuta\n" in text:  # written by comuta 0.2.0
@@ -81,14 +108,14 @@ def run(registry: Registry, desktop: Path = paths.DESKTOP_FILE, starter: Path = 
             print(f"app menu entry:    kept {tilde(desktop)}")
         return
     desktop.parent.mkdir(parents=True, exist_ok=True)
-    desktop.write_text(
-        "[Desktop Entry]\n"
-        "Type=Application\n"
-        "Name=comuta\n"
-        "Comment=Keyboard-driven command launcher for the terminal\n"
-        f"Exec={' '.join(desktop_quote(a) for a in own_command())}\n"
-        "Icon=comuta\n"
-        "Terminal=true\n"
-        "Categories=Utility;System;\n"
-    )
+    desktop.write_text(desktop_entry())
     print(f"app menu entry:    created {tilde(desktop)}")
+
+
+def _autostart_entry(entry: Path) -> None:
+    if entry.exists():
+        print(f"autostart entry:   kept {tilde(entry)}")
+        return
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    entry.write_text(desktop_entry())
+    print(f"autostart entry:   created {tilde(entry)}")
