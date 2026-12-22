@@ -15,15 +15,17 @@ from . import check, prompt, purge, setup
 COMMANDS = {
     "check": "validate workspace files and show what comuta detected",
     "setup": "create the starter workspace and an app menu entry (run it once after installing)",
-    "purge": "delete the app menu entry, settings, recent workspaces and cache (run it before uninstalling)",
+    "purge": "delete the menu and autostart entries, settings, recent workspaces and cache (run before uninstalling)",
     "prompt": "print a guide for AI agents that write workspace files, with this system's details",
 }
 
 EPILOG = "commands:\n" + "\n".join(f"  {name:<8}{help}" for name, help in COMMANDS.items()) + """
 
-Run `comuta COMMAND --help` for a command's options. Without a workspace file, a
-picker opens: recent workspaces, search, or create a new one. To open a file
-whose name is also a command, write its path: comuta ./setup"""
+Run `comuta COMMAND --help` for a command's options; `comuta setup --autostart`
+also starts comuta when you log in (Linux only).
+
+Without a workspace file, a picker opens: recent workspaces, search, or create a
+new one. To open a file whose name is also a command, write its path: comuta ./setup"""
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -77,8 +79,10 @@ def _command(name: str, argv: list[str]) -> None:
         args = parser.parse_args(argv)
         check.run([p.expanduser() for p in args.files], _registry())  # shown as typed
     elif name == "setup":
-        parser.parse_args(argv)
-        setup.run(_registry())
+        parser.add_argument("--autostart", action="store_true",
+                            help="also start comuta in a terminal when you log in (Linux only)")
+        args = parser.parse_args(argv)
+        setup.run(_registry(), autostart=args.autostart)
     elif name == "prompt":
         parser.epilog = "Example: comuta prompt > comuta-guide.md, or ask your agent to run it."
         parser.parse_args(argv)

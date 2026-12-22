@@ -87,7 +87,10 @@ comuta setup
 | `~/.local/share/applications/comuta.desktop` | An app menu entry (Linux only) |
 | `~/.local/share/icons/hicolor/scalable/apps/comuta.svg` | The icon of the menu entry (Linux only) |
 
-It never overwrites a file that already exists. You can also skip it and create
+To start comuta when you log in (Linux only), run `comuta setup --autostart`.
+It adds `~/.config/autostart/comuta.desktop`, which opens comuta in a terminal.
+
+`comuta setup` never overwrites a file that already exists. You can also skip it and create
 your first workspace in the **New** tab of the workspace picker.
 
 Use one method at a time. They all put the `comuta` command into
@@ -192,7 +195,7 @@ the `comuta` command still exists:
 comuta purge
 ```
 
-It lists what it deletes and asks first: the app menu entry,
+It lists what it deletes and asks first: the app menu entry, the autostart entry,
 `~/.config/comuta` (the starter workspace and your trust decisions),
 `~/.local/state/comuta` (recent workspaces) and `~/.cache/comuta` (logs).
 The program itself stays until you uninstall it.

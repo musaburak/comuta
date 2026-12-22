@@ -279,6 +279,7 @@ settings:
 | `~/.local/state/comuta/recent.yaml` | Recently opened workspaces. comuta manages this file. |
 | `~/.cache/comuta/` | `detached.log` and temporary files |
 | `~/.local/share/applications/comuta.desktop` | App menu entry created by `comuta setup` (Linux) |
+| `~/.config/autostart/comuta.desktop` | Starts comuta when you log in, created by `comuta setup --autostart` (Linux) |
 | `~/.local/share/icons/hicolor/scalable/apps/comuta.svg` | Its icon, created by `comuta setup` (Linux) |
 
 These follow the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/):
