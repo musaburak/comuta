@@ -6,6 +6,25 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+### Added
+- A button knows its own job. While it runs, the button shows the job's time (`⏳ 1:23`), and pressing it again shows that job's output instead of starting a second copy. `single: false` allows several copies.
+- A button with `status` whose job was started while the check failed shows a yellow **starting** dot, and checks every 2 seconds until it passes. You get a notice when it comes up, and when it goes down while its job still runs.
+- A group can have a `cwd`: the folder of its buttons. A button's own relative `cwd` is relative to it.
+- Status commands get the process ID of the button's running job in `$COMUTA_JOB_PID`, so a status can check "is the process this button started up", for example when several checkouts of a project use the same port.
+- `comuta setup --autostart` starts comuta in a terminal when you log in (Linux only). `comuta purge` removes the entry.
+- A JSON Schema for workspace files: editors with YAML language support complete keys and mark mistakes while you type. The configuration reference shows the line to add to your file.
+- Tab completion for bash and zsh: commands, options and workspace files. `comuta completion bash` or `comuta completion zsh` prints the script; the README shows the line to add to your shell's startup file.
+
+### Changed
+- Pressing a `background` button whose job still runs no longer starts a second copy (see Added). Add `single: false` to buttons that should start a new job every time.
+- Buttons in different groups may have the same name without a warning. Their jobs show the group (`Compile · shop-main`), and the Output title always shows it.
+- Command-line operations such as `comuta check`, `comuta prompt` and `comuta --version` start without loading the terminal UI.
+
+### Fixed
+- A job's time counted only minutes and seconds, so a job running for hours showed `143:34`. It now shows hours and days when needed: `2:23:34`, `3d 4:05`.
+
 ## [0.4.0b3] - 2026-12-22
 
 ### Added
@@ -96,7 +115,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Linux support. Experimental macOS support (BSD `script`, Terminal.app).
 - Released under the MIT License.
 
-[Unreleased]: https://github.com/musaburak/comuta/compare/v0.4.0b3...HEAD
+[Unreleased]: https://github.com/musaburak/comuta/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/musaburak/comuta/compare/v0.3.1...v0.4.0
 [0.4.0b3]: https://github.com/musaburak/comuta/compare/v0.4.0b2...v0.4.0b3
 [0.4.0b2]: https://github.com/musaburak/comuta/compare/v0.4.0b1...v0.4.0b2
 [0.4.0b1]: https://github.com/musaburak/comuta/compare/v0.3.1...v0.4.0b1
